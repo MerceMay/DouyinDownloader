@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_card_ripple"
+    android:padding="12dp">
+
+    <FrameLayout
+        android:id="@+id/task_cover_frame"
+        android:layout_width="64dp"
+        android:layout_height="84dp"
+        android:background="@drawable/bg_thumb"
+        android:clipToOutline="true">
+        <ImageView
+            android:id="@+id/task_cover"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+        <ImageView
+            android:id="@+id/task_play"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_play_overlay"
+            android:contentDescription="@string/play_saved"
+            android:padding="7dp"
+            android:src="@drawable/ic_play"
+            android:visibility="gone"
+            app:tint="@color/on_media" />
+        <TextView
+            android:id="@+id/task_kind"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_media_tag"
+            android:fontFeatureSettings="tnum"
+            android:paddingHorizontal="5dp"
+            android:paddingVertical="1dp"
+            android:textColor="@color/on_media"
+            android:textSize="10sp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="84dp"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+            <TextView
+                android:id="@+id/task_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:lineSpacingExtra="1dp"
+                android:maxLines="2"
+                android:textColor="@color/on_surface"
+                android:textSize="14.5sp" />
+            <TextView
+                android:id="@+id/task_quality"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/bg_badge"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingHorizontal="7dp"
+                android:textColor="@color/on_accent_soft"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/task_progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:layout_marginEnd="2dp"
+            android:visibility="gone"
+            app:indicatorColor="@color/accent"
+            app:trackColor="@color/surface_variant"
+            app:trackCornerRadius="2dp"
+            app:trackStopIndicatorSize="0dp"
+            app:indicatorTrackGapSize="0dp"
+            app:trackThickness="4dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/task_status"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="@style/Text.App.Meta"
+                android:fontFeatureSettings="tnum" />
+            <ImageButton
+                android:id="@+id/task_primary"
+                style="@style/Widget.App.TaskAction"
+                android:layout_marginStart="8dp"
+                android:visibility="gone" />
+            <ImageButton
+                android:id="@+id/task_more"
+                style="@style/Widget.App.TaskAction"
+                android:layout_marginStart="6dp"
+                android:contentDescription="@string/task_actions"
+                android:src="@drawable/ic_more" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

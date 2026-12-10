@@ -1,0 +1,12 @@
+<resources>
+    <dimen name="radius_sheet">28dp</dimen>
+    <dimen name="radius_dock">22dp</dimen>
+    <dimen name="radius_group">20dp</dimen>
+    <dimen name="radius_card">18dp</dimen>
+    <dimen name="radius_button">16dp</dimen>
+    <dimen name="radius_thumb">12dp</dimen>
+    <dimen name="radius_chip">12dp</dimen>
+    <dimen name="radius_tag">10dp</dimen>
+    <dimen name="page_margin">16dp</dimen>
+    <dimen name="row_height">56dp</dimen>
+</resources>

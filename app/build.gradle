@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application' version '9.3.0'
+}
+
+android {
+    namespace 'com.mercemay.douyindownloader'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.mercemay.douyindownloader'
+        minSdk 29
+        targetSdk 36
+        versionCode 16
+        versionName '0.8.0'
+    }
+
+    // Release signing comes from Gradle properties kept outside the repository,
+    // e.g. ~/.gradle/gradle.properties: DOUYIN_DOWNLOADER_STORE_FILE, DOUYIN_DOWNLOADER_STORE_PASSWORD,
+    // DOUYIN_DOWNLOADER_KEY_ALIAS, DOUYIN_DOWNLOADER_KEY_PASSWORD. Without them the release build is unsigned.
+    def storeFilePath = providers.gradleProperty('DOUYIN_DOWNLOADER_STORE_FILE').orNull
+    signingConfigs {
+        if (storeFilePath != null) {
+            release {
+                storeFile file(storeFilePath)
+                storePassword providers.gradleProperty('DOUYIN_DOWNLOADER_STORE_PASSWORD').get()
+                keyAlias providers.gradleProperty('DOUYIN_DOWNLOADER_KEY_ALIAS').get()
+                keyPassword providers.gradleProperty('DOUYIN_DOWNLOADER_KEY_PASSWORD').get()
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (storeFilePath != null) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+}

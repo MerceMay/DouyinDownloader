@@ -1,0 +1,59 @@
+<resources>
+    <string name="queue_title">抖音下载器</string>
+    <string name="search_downloads">搜索</string>
+    <string name="search_hint">标题、作者或状态</string>
+    <string name="close_search">关闭搜索</string>
+    <string name="settings">设置</string>
+    <string name="settings_back">返回</string>
+
+    <string name="link_hint">粘贴抖音分享链接</string>
+    <string name="clear_link">清空链接</string>
+    <string name="parse">解析</string>
+    <string name="paste_and_parse">读取剪贴板</string>
+
+    <string name="filter_all">全部</string>
+    <string name="filter_active">下载中</string>
+    <string name="filter_done">已完成</string>
+    <string name="filter_failed">失败</string>
+
+    <string name="task_actions">更多操作</string>
+    <string name="play_saved">播放</string>
+    <string name="copy_link">复制链接</string>
+    <string name="retry_task">重新下载</string>
+    <string name="cancel_task">取消下载</string>
+    <string name="progress_percent">下载进度 %1$d%%</string>
+
+    <string name="work_cover">作品封面</string>
+    <string name="retry_read">重新读取</string>
+    <string name="download_mode">画质</string>
+    <string name="save_contents">保存内容</string>
+    <string name="save_video">视频</string>
+    <string name="save_gallery">图集</string>
+    <string name="save_live">图集</string>
+    <string name="live_save">实况保存</string>
+    <string name="live_both">图片 + 视频</string>
+    <string name="live_image">仅图片</string>
+    <string name="live_video">仅视频</string>
+    <string name="share_download">抖音下载器 直接下载</string>
+    <string name="open_file">打开文件</string>
+    <string name="remove_record">移除</string>
+    <string name="download_again_settings">重新设置并下载</string>
+    <string name="save_cover">封面</string>
+    <string name="save_caption">文案</string>
+    <string name="caption_format">文案格式</string>
+    <string name="add_to_queue">加入队列</string>
+    <string name="download_again">重新下载</string>
+    <string name="notice_downloaded">已下载过</string>
+    <string name="notice_queued">已在队列中</string>
+
+    <string name="mode_original">原画</string>
+    <string name="mode_resolution">分辨率优先</string>
+    <string name="mode_bitrate">码率优先</string>
+    <string name="mode_size">文件大小优先</string>
+    <string name="mode_best">最高可用</string>
+    <string name="mode_compatible">兼容模式</string>
+    <string name="mode_4k">4K</string>
+    <string name="mode_2k">2K</string>
+    <string name="mode_1080p">1080p</string>
+    <string name="mode_720p">720p</string>
+</resources>
