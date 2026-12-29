@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One card for choosing, progress and saved files. Every row has a fixed height, so its height never changes. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:overScrollMode="never">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingBottom="10dp">
+
+        <View
+            android:layout_width="36dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_handle" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:gravity="center_vertical">
+            <TextView
+                android:id="@+id/card_heading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center_vertical"
+                android:textColor="@color/on_surface"
+                android:textSize="17sp" />
+            <ImageView
+                android:id="@+id/card_secondary"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_pill"
+                android:contentDescription="返回"
+                android:padding="10dp"
+                android:src="@drawable/ic_back"
+                android:visibility="gone"
+                app:tint="@color/on_accent_soft" />
+            <ImageView
+                android:id="@+id/card_trash"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_pill"
+                android:contentDescription="删除"
+                android:padding="10dp"
+                android:src="@drawable/ic_delete"
+                android:visibility="gone"
+                app:tint="@color/on_accent_soft" />
+            <ImageView
+                android:id="@+id/card_wrench"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_pill"
+                android:contentDescription="改选项"
+                android:padding="10dp"
+                android:src="@drawable/ic_wrench"
+                android:visibility="gone"
+                app:tint="@color/on_accent_soft" />
+            <ImageView
+                android:id="@+id/card_redo"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_pill"
+                android:backgroundTint="@color/accent"
+                android:contentDescription="重新下载"
+                android:padding="10dp"
+                android:src="@drawable/ic_redownload"
+                android:visibility="gone"
+                app:tint="@color/on_accent" />
+            <ImageView
+                android:id="@+id/card_primary"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_pill"
+                android:backgroundTint="@color/accent"
+                android:contentDescription="开始下载"
+                android:padding="10dp"
+                android:src="@drawable/ic_download"
+                android:visibility="gone"
+                app:tint="@color/on_accent" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/card_scroll"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+            <LinearLayout
+                android:id="@+id/card_strip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:id="@+id/card_under"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:gravity="center">
+            <TextView
+                android:id="@+id/card_status"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:maxLines="2"
+                android:textColor="@color/on_surface_variant"
+                android:textSize="13sp" />
+            <TextView
+                android:id="@+id/card_all"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:textColor="@color/accent"
+                android:textSize="13sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/card_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="26dp"
+            android:layout_marginTop="6dp"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+            <TextView
+                android:id="@+id/card_title"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center_vertical"
+                android:singleLine="true"
+                android:textColor="@color/on_surface"
+                android:textSize="17sp" />
+        </HorizontalScrollView>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:layout_marginTop="8dp"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="24dp">
+                <TextView
+                    android:id="@+id/card_author"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_tag"
+                    android:drawablePadding="4dp"
+                    android:ellipsize="end"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center_vertical"
+                    android:maxWidth="200dp"
+                    android:paddingHorizontal="9dp"
+                    android:singleLine="true"
+                    android:textColor="@color/accent"
+                    android:textSize="11sp" />
+                <TextView
+                    android:id="@+id/card_link"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_tag"
+                    android:drawablePadding="4dp"
+                    android:ellipsize="end"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center_vertical"
+                    android:maxWidth="200dp"
+                    android:paddingHorizontal="9dp"
+                    android:singleLine="true"
+                    android:textColor="@color/accent"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:layout_marginTop="8dp"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+                    android:fillViewport="true">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
+                android:gravity="center_vertical">
+                <TextView
+                    android:id="@+id/card_info"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_tag"
+                    android:drawablePadding="4dp"
+                    android:ellipsize="end"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center_vertical"
+                    android:maxWidth="200dp"
+                    android:paddingHorizontal="9dp"
+                    android:singleLine="true"
+                    android:textColor="@color/on_surface_variant"
+                    android:textSize="11sp" />
+                <TextView
+                    android:id="@+id/card_size"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_tag"
+                    android:drawablePadding="4dp"
+                    android:ellipsize="end"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center_vertical"
+                    android:maxWidth="200dp"
+                    android:paddingHorizontal="9dp"
+                    android:singleLine="true"
+                    android:textColor="@color/on_surface_variant"
+                    android:textSize="11sp" />
+                <TextView
+                    android:id="@+id/card_quality"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_pill"
+                    android:drawablePadding="4dp"
+                    android:ellipsize="end"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center_vertical"
+                    android:maxWidth="200dp"
+                    android:paddingHorizontal="13dp"
+                    android:singleLine="true"
+                    android:textColor="@color/on_surface_variant"
+                    android:textSize="11sp" />
+                <TextView
+                    android:id="@+id/card_live"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_pill"
+                    android:drawablePadding="4dp"
+                    android:ellipsize="end"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center_vertical"
+                    android:maxWidth="200dp"
+                    android:paddingHorizontal="13dp"
+                    android:singleLine="true"
+                    android:textColor="@color/on_surface_variant"
+                    android:textSize="11sp" />
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+                <TextView
+                    android:id="@+id/card_cover"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_pill"
+                    android:drawablePadding="4dp"
+                    android:ellipsize="end"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center_vertical"
+                    android:maxWidth="200dp"
+                    android:paddingHorizontal="13dp"
+                    android:singleLine="true"
+                    android:textColor="@color/on_surface_variant"
+                    android:textSize="11sp" />
+                <TextView
+                    android:id="@+id/card_caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="0dp"
+                    android:background="@drawable/bg_pill"
+                    android:drawablePadding="4dp"
+                    android:ellipsize="end"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center_vertical"
+                    android:maxWidth="200dp"
+                    android:paddingHorizontal="13dp"
+                    android:singleLine="true"
+                    android:textColor="@color/on_surface_variant"
+                    android:textSize="11sp" />
+                <TextView
+                    android:id="@+id/card_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="0dp"
+                    android:background="@drawable/bg_tag"
+                    android:drawablePadding="4dp"
+                    android:ellipsize="end"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center_vertical"
+                    android:maxWidth="200dp"
+                    android:paddingHorizontal="9dp"
+                    android:singleLine="true"
+                    android:textColor="@color/on_surface_variant"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </HorizontalScrollView>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/card_delete"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/card_marked"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="@color/on_surface_variant"
+                        android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/card_mark_all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:textColor="@color/accent"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/card_delete_record"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="只删记录"
+                    android:textColor="@color/on_surface"
+                    android:textSize="13sp"
+                    app:backgroundTint="@color/divider"
+                    app:cornerRadius="20dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/card_delete_all"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="彻底删除"
+                    android:textColor="@color/on_accent_soft"
+                    android:textSize="13sp"
+                    app:backgroundTint="@color/accent_soft"
+                    app:cornerRadius="20dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

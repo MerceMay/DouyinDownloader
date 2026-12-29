@@ -1,0 +1,23 @@
+name: Bug report
+description: A download failed, or the original quality was not saved
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Work link
+      description: Long-press the work link on the details card to copy it.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "In the app: Settings, records group, export log. Attach the file here. It contains no cookies."
+    validations:
+      required: true

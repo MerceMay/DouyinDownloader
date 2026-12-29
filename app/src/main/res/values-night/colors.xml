@@ -1,0 +1,25 @@
+<resources>
+    <!-- Obsidian Layered Dark -->
+    <color name="canvas">#0F1115</color>
+    <color name="surface">#181B22</color>
+    <color name="surface_variant">#222630</color>
+    <color name="surface_raised">#222630</color>
+    <color name="on_surface">#F2F4F7</color>
+    <color name="on_surface_variant">#949DB0</color>
+    <color name="on_surface_faint">#667085</color>
+    <color name="divider">#272C37</color>
+    <color name="handle">#3A404D</color>
+
+    <color name="accent">#F05A5F</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="accent_soft">#2D1A1C</color>
+    <color name="on_accent_soft">#FF8F92</color>
+
+    <color name="state_info">#60A5FA</color>
+    <color name="state_success">#34C26A</color>
+    <color name="state_warning">#F59E0B</color>
+    <color name="state_danger">#F26B6B</color>
+
+    <color name="media_scrim">#99000000</color>
+    <color name="on_media">#FFFFFF</color>
+</resources>

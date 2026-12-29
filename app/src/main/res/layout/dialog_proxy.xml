@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="4dp">
+
+    <EditText
+        android:id="@+id/proxy_input"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_tag"
+        android:hint="http:// 或 socks5://"
+        android:importantForAutofill="no"
+        android:inputType="textUri"
+        android:paddingHorizontal="14dp"
+        android:textColor="@color/on_surface"
+        android:textColorHint="@color/on_surface_faint"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/proxy_error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/state_danger"
+        android:textSize="12sp"
+        android:visibility="gone" />
+</LinearLayout>

@@ -1,0 +1,11 @@
+**/build/
+*.iml
+*.jks
+*.keystore
+.android-sdk/
+.gradle/
+.idea/
+craft.json
+inbox/
+local.properties
+signing.properties
